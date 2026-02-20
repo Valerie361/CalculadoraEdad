@@ -1,0 +1,35 @@
+const fecha = document.getElementById("nacimiento");
+const resultado = document.getElementById("resultado");
+
+function calcularEdad() {
+    const fechaNacimiento = new Date(fecha.value);
+    const fechaActual = new Date();
+
+    if (isNaN(fechaNacimiento) || fechaNacimiento.getFullYear() < 1900) {
+        resultado.innerText = "Por favor, ingresa una fecha válida.";
+        return;
+    }
+
+    if (fechaNacimiento > fechaActual) {
+        resultado.innerText = "La fecha de nacimiento no puede ser en el futuro.";
+        return;
+    }
+
+    let edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
+    let mes = fechaActual.getMonth() - fechaNacimiento.getMonth();
+    let dia = fechaActual.getDate() - fechaNacimiento.getDate();
+
+    if (mes < 0 || (mes === 0 && dia < 0)) {
+        edad--;
+    }
+
+    // 🎂 Verificar cumpleaños correctamente
+    if (
+        fechaNacimiento.getUTCDate() === fechaActual.getUTCDate() &&
+        fechaNacimiento.getUTCMonth() === fechaActual.getUTCMonth()
+    ) {
+        resultado.innerText = "🎉 Feliz Cumpleaños! Hoy es tu cumpleaños, tienes " + edad + " años.";
+    } else {
+        resultado.innerText = "Tu edad es de: " + edad;
+    }
+}
