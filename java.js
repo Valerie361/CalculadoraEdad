@@ -18,6 +18,7 @@ function calcularEdad() {
     let edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
     let mes = fechaActual.getMonth() - fechaNacimiento.getMonth();
     let dia = fechaActual.getDate() - fechaNacimiento.getDate();
+    
 
     if (mes < 0 || (mes === 0 && dia < 0)) {
         edad--;
@@ -31,5 +32,14 @@ function calcularEdad() {
         resultado.innerText = "🎉 Feliz Cumpleaños! Hoy es tu cumpleaños, tienes " + edad + " años.";
     } else {
         resultado.innerText = "Tu edad es de: " + edad;
+    } 
+    
+    if (
+        fechaNacimiento.getMonth() === fechaActual.getMonth() && 
+        fechaNacimiento.getUTCDate() <= fechaActual.getDate()
+    ) {
+        resultado.innerText += " !Eres un recien nacido!";
     }
+
+    console.log(edad);
 }
